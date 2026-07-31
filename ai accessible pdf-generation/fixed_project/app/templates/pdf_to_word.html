@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Convert PDF to Word{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">PDF &rarr; Word module</p>
+  <h1>Turn a PDF back into an editable Word document</h1>
+  <p class="subtitle">
+    Upload a PDF. Its text, layout, and images are rebuilt into a
+    <code>.docx</code> file you can open and edit directly in Microsoft
+    Word or Google Docs.
+  </p>
+
+  <form action="{{ url_for('convert_pdf_to_word') }}" method="post" enctype="multipart/form-data" class="upload-form">
+    <label for="pdf_file" class="dropzone">
+      <input type="file" id="pdf_file" name="pdf_file" accept=".pdf" required>
+      <span id="file-label">Choose a .pdf file, or drag it here</span>
+    </label>
+    <button type="submit" class="btn-primary">Convert to Word</button>
+  </form>
+</section>
+
+<section class="steps">
+  <div class="step-card">
+    <span class="step-num">1</span>
+    <h3>Upload</h3>
+    <p>Pick any PDF -- scanned text works less reliably than a native digital PDF.</p>
+  </div>
+  <div class="step-card">
+    <span class="step-num">2</span>
+    <h3>Rebuild</h3>
+    <p>Paragraphs, headings, and images are reconstructed into a real Word layout.</p>
+  </div>
+  <div class="step-card">
+    <span class="step-num">3</span>
+    <h3>Download</h3>
+    <p>Get a ready-to-edit .docx file, straight away.</p>
+  </div>
+</section>
+{% endblock %}

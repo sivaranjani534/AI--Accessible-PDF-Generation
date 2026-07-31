@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Conversion history{% endblock %}
+{% block content %}
+<h1>Conversion history</h1>
+<p class="subtitle">Every document processed so far, across both modules.</p>
+
+<table class="history-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>File</th>
+      <th>Type</th>
+      <th>Status</th>
+      <th>Created</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for doc in documents %}
+    <tr>
+      <td>{{ doc['id'] }}</td>
+      <td>{{ doc['original_filename'] }}</td>
+      <td><span class="type-tag type-{{ doc['kind'] }}">{{ doc['kind_label'] }}</span></td>
+      <td><span class="status status-{{ doc['status'] }}">{{ doc['status'] }}</span></td>
+      <td>{{ doc['created_at'] }}</td>
+      <td>
+        {% if doc['kind'] == 'word_to_pdf' %}
+          {% if doc['status'] == 'done' %}
+            <a href="{{ url_for('download', doc_id=doc['id']) }}">Download</a>
+          {% elif doc['status'] == 'reviewing' %}
+            <a href="{{ url_for('review', doc_id=doc['id']) }}">Continue review</a>
+          {% endif %}
+        {% else %}
+          {% if doc['status'] == 'done' %}
+            <a href="{{ url_for('download_docx', job_id=doc['id']) }}">Download</a>
+          {% endif %}
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">No documents processed yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

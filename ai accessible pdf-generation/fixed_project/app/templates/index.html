@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Convert a document{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Step 1 of 3</p>
+  <h1>Turn an inaccessible DOCX into a WCAG-friendly PDF</h1>
+  <p class="subtitle">
+    Upload a Word document. The app extracts every image and hyperlink,
+    drafts alt text and descriptive link labels using AI, then lets you
+    review and correct everything before the final tagged PDF is built.
+  </p>
+
+  <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
+    <label for="docx_file" class="dropzone">
+      <input type="file" id="docx_file" name="docx_file" accept=".docx" required>
+      <span id="file-label">Choose a .docx file, or drag it here</span>
+    </label>
+    <button type="submit" class="btn-primary">Upload &amp; Analyze</button>
+  </form>
+
+  <p class="module-crosslink">
+    Need to go the other way? <a href="{{ url_for('pdf_to_word_form') }}">Convert a PDF back into Word &rarr;</a>
+  </p>
+</section>
+
+<section class="steps">
+  <div class="step-card">
+    <span class="step-num">1</span>
+    <h3>Extract</h3>
+    <p>Images and hyperlinks are pulled out of the document automatically.</p>
+  </div>
+  <div class="step-card">
+    <span class="step-num">2</span>
+    <h3>AI Draft</h3>
+    <p>Alt text and clearer link text are drafted for every item.</p>
+  </div>
+  <div class="step-card">
+    <span class="step-num">3</span>
+    <h3>Review &amp; Export</h3>
+    <p>You approve or edit each suggestion, then download the tagged PDF.</p>
+  </div>
+</section>
+{% endblock %}

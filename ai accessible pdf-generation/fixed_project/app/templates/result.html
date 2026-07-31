@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Your accessible PDF is ready{% endblock %}
+{% block content %}
+<p class="eyebrow">Step 3 of 3</p>
+<h1>Your accessible PDF is ready</h1>
+<p class="subtitle">
+  "{{ document['original_filename'] }}" was converted with
+  {{ images|length }} image(s) and {{ links|length }} link(s) reviewed.
+</p>
+
+<a class="btn-primary" href="{{ url_for('download', doc_id=document['id']) }}">Download PDF</a>
+<a class="btn-secondary" href="{{ url_for('index') }}">Convert another document</a>
+
+<section class="insights">
+  <h2>Document insights</h2>
+  <div class="insight-grid">
+    <div class="insight-card">
+      <span class="insight-num">{{ images|length }}</span>
+      <span class="insight-label">Images reviewed</span>
+    </div>
+    <div class="insight-card">
+      <span class="insight-num">{{ links|length }}</span>
+      <span class="insight-label">Links reviewed</span>
+    </div>
+    <div class="insight-card">
+      <span class="insight-num">{{ images|selectattr('final_alt_text')|list|length }}/{{ images|length }}</span>
+      <span class="insight-label">Images with alt text</span>
+    </div>
+    <div class="insight-card">
+      <span class="insight-num">{{ links|selectattr('final_text')|list|length }}/{{ links|length }}</span>
+      <span class="insight-label">Links with descriptive text</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

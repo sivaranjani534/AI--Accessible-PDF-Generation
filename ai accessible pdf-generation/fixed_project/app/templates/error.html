@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Something needs fixing{% endblock %}
+{% block content %}
+<p class="eyebrow">Setup issue</p>
+<h1>The PDF couldn't be generated</h1>
+<p class="subtitle">This is almost always a one-time local setup step, not a bug in your document.</p>
+
+<pre style="white-space: pre-wrap; background:#1a1a1a; color:#f5f5f5; padding:16px; border-radius:8px; text-align:left; overflow-x:auto;">{{ error_message }}</pre>
+
+<p>
+  Run <code>python check_setup.py</code> from the project's <code>app</code> folder
+  (with your virtual environment activated) for a step-by-step diagnosis, then come
+  back and try again.
+</p>
+
+<a class="btn-secondary" href="{{ url_for('index') }}">Back to start</a>
+{% endblock %}

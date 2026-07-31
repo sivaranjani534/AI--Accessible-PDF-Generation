@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Review suggestions{% endblock %}
+{% block content %}
+<p class="eyebrow">Step 2 of 3</p>
+<h1>Review AI suggestions</h1>
+<p class="subtitle">
+  Editing "{{ document['original_filename'] }}". Check each suggestion below,
+  then generate the final accessible PDF.
+</p>
+
+<form action="{{ url_for('save_review', doc_id=document['id']) }}" method="post" class="review-form">
+
+  <section class="review-block">
+    <h2>Images ({{ images|length }})</h2>
+    {% if images|length == 0 %}
+      <p class="muted">No images were found in this document.</p>
+    {% endif %}
+    {% for img in images %}
+      <div class="review-item{% if not img['ai_alt_text'] %} needs-attention{% endif %}">
+        <img src="{{ img['data_uri'] }}" alt="preview of image {{ loop.index }}" class="preview-img">
+        <div class="review-fields">
+          <label for="alt_{{ img['image_index'] }}">
+            Alt text for image {{ loop.index }}
+            {% if not img['ai_alt_text'] %}<span class="needs-badge">needs description</span>{% endif %}
+          </label>
+          <textarea id="alt_{{ img['image_index'] }}" name="alt_{{ img['image_index'] }}" rows="2" placeholder="Describe what this image shows...">{{ img['final_alt_text'] }}</textarea>
+          {% if img['ai_alt_text'] %}<p class="hint">AI draft: "{{ img['ai_alt_text'] }}"</p>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="review-block">
+    <h2>Hyperlinks ({{ links|length }})</h2>
+    {% if links|length == 0 %}
+      <p class="muted">No hyperlinks were found in this document.</p>
+    {% endif %}
+    {% for link in links %}
+      <div class="review-item{% if not link['ai_suggested_text'] %} needs-attention{% endif %}">
+        <div class="review-fields full">
+          <label for="link_{{ link['link_index'] }}">
+            Link text for <a href="{{ link['href'] }}" target="_blank" rel="noreferrer">{{ link['href'] }}</a>
+            {% if not link['ai_suggested_text'] %}<span class="needs-badge">needs description</span>{% endif %}
+          </label>
+          <input type="text" id="link_{{ link['link_index'] }}" name="link_{{ link['link_index'] }}"
+                 value="{{ link['final_text'] }}" placeholder="A short, descriptive label for this link...">
+          <p class="hint">Original text: "{{ link['original_text'] }}"{% if link['ai_suggested_text'] %} &middot; AI suggestion: "{{ link['ai_suggested_text'] }}"{% endif %}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+
+  <button type="submit" class="btn-primary">Generate Accessible PDF</button>
+</form>
+{% endblock %}
